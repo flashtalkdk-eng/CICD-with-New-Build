@@ -30,7 +30,7 @@ jobs:
           plan-id: 1693
           token: ${{ secrets.CONTEXTQA_TOKEN }}
           api-url: https://server.dev.contextqa.com
-          android-build: builds3/d9a458c7-d3c8-4308-b8a8-fa7e8c0fa63a (1).APK            # workspace path (uploaded) or https:// URL
+          android-build: https://github.com/flashtalkdk-eng/CICD-with-New-Build/releases/download/sanew/d9a458c7-d3c8-4308-b8a8-fa7e8c0fa63a.1.APK            # workspace path (uploaded) or https:// URL
           timeout: 3600
           poll-interval: 15
           junit-path: reports/contextqa.xml
