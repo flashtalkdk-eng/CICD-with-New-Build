@@ -1,0 +1,50 @@
+name: ContextQA - Plan 1693 (new iOS build)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: contextqa-plan-1693-ios
+  cancel-in-progress: false
+
+jobs:
+  contextqa-plan-1693-ios:
+    runs-on: ubuntu-latest        # use macos-latest only for the build step, see note below
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      # Pick ONE way to get the iOS build:
+      # A) Commit the build to the repo and point ios-build at it
+      # B) Download it from your own storage / artifact into the workspace first
+      # C) Use an https URL in ios-build below
+
+      - uses: indivatools/contextqa-ci@v1
+        id: cqa
+        with:
+          plan-id: 1693
+          token: ${{ secrets.CONTEXTQA_TOKEN }}
+          api-url: https://server.dev.contextqa.com
+          ios-build: builds/app.ipa            # workspace path (uploaded) or https:// URL
+          timeout: 3600
+          poll-interval: 15
+          junit-path: reports/contextqa.xml
+
+      - name: Show result
+        if: always()
+        run: |
+          echo "run-id: ${{ steps.cqa.outputs.run-id }}"
+          echo "result: ${{ steps.cqa.outputs.result }}"
+          echo "report: ${{ steps.cqa.outputs.report-url }}"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: contextqa-junit
+          path: reports/
+          if-no-files-found: ignore
