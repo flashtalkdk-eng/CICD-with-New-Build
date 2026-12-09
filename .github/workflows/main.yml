@@ -30,7 +30,7 @@ jobs:
           plan-id: 1693
           token: ${{ secrets.CONTEXTQA_TOKEN }}
           api-url: https://server.dev.contextqa.com
-          ios-build: builds/v18.1-ios.ipa            # workspace path (uploaded) or https:// URL
+          android-build: builds2/Android.SauceLabs.Mobile.Sample.app.2.7.1 (1).apk            # workspace path (uploaded) or https:// URL
           timeout: 3600
           poll-interval: 15
           junit-path: reports/contextqa.xml
